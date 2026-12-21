@@ -1,4 +1,3 @@
-//4:10
 import java.io.*;
 import java.util.*;
 
@@ -12,16 +11,17 @@ public class Main {
         StringBuilder sb = new StringBuilder();
         int[] ans = new int[n];
         
+        //단조감소스택 (오큰수 나온 것 제거)
         for(int i = 0; i<n; i++) {
             int now = Integer.parseInt(st.nextToken());
             
-            while(!nge.isEmpty() && nge.peek()[1] < now) {
+            while(!nge.isEmpty() && nge.peek()[1] < now) { //오큰수가 없을 때까지 제거
                 ans[nge.pop()[0]] = now;
             }
-            nge.push(new int[] {i, now});
+            nge.push(new int[] {i, now}); 
         }
         
-        while(!nge.isEmpty()) {
+        while(!nge.isEmpty()) { //오큰수가 없어서 단조감소 스택에 남은 것
             ans[nge.pop()[0]] = -1;
         }
         
